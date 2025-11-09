@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frase Motivadora del Día</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #a8edea, #fed6e3);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      margin: 0;
+    }
+    #card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      max-width: 500px;
+    }
+    h1 {
+      margin-top: 0;
+    }
+    #frase {
+      font-size: 1.4rem;
+      margin: 20px 0;
+    }
+    button {
+      padding: 10px 20px;
+      border: none;
+      background: #ff7eb3;
+      color: white;
+      font-size: 1rem;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #ff4f9a;
+    }
+  </style>
+</head>
+<body>
+  <div id="card">
+    <h1>Frase Motivadora del Día 🌟</h1>
+    <p id="frase"></p>
+    <button onclick="mostrarFrase()">Cambiar frase</button>
+  </div>
+
+  <script>
+    const frases = [
+      "Cree en ti incluso cuando otros no lo hagan.",
+      "Cada día es una nueva oportunidad para ser mejor.",
+      "No tienes que ser perfecto, solo constante.",
+      "Pequeños pasos también construyen grandes caminos.",
+      "Lo que haces hoy puede cambiar tu mañana.",
+      "La disciplina vence al talento.",
+      "Todo esfuerzo tiene su recompensa.",
+      "Comienza. Aunque sea con miedo, comienza.",
+      "Tu único límite eres tú mismo.",
+      "Hoy es un buen día para intentarlo otra vez."
+    ];
+
+    function mostrarFrase() {
+      const indice = Math.floor(Date.now() / 86400000) % frases.length;
+      document.getElementById("frase").innerText = frases[indice];
+    }
+
+    mostrarFrase();
+  </script>
+</body>
+</html>
